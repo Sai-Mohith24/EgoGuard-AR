@@ -3,6 +3,10 @@
 Privacy-aware, motion- and interaction-aware keyframe selection for egocentric (first-person) video.
 CVIP semester project (Enku Sai Mohith, K. Pushpak Siva Sai).
 
+Project-wide documentation: [README](../README.md) · [plan](../plan.md) · [agent guide](../agent.md) ·
+[setup](../docs/SETUP.md) · [architecture](../docs/ARCHITECTURE.md) · [results](../docs/RESULTS.md) ·
+[hardware](../docs/HARDWARE.md).
+
 The system watches first-person video, scores every frame for **novelty (N)**, **camera-compensated
 motion (M)**, **hand–object interaction (O)** and **image quality (Q)**, masks faces, screens and text
 with a **hard privacy gate**, and keeps only a small budget of frames (for example 10 %) as a
@@ -21,6 +25,8 @@ Project files/
 └── Codes/                                all code (this folder)
     ├── README.md                         this file
     ├── requirements.txt                  Python packages
+    ├── 10_glasses_cad_model.ipynb        CAD of the headset, version 2 (run from this folder)
+    ├── 11_glasses_compact_cad.ipynb      CAD of the compact glasses, version 3 (run from this folder)
     ├── notebooks/                        run in order (all outputs are saved inside)
     │   ├── 00_setup_data_and_models.ipynb  full dataset download (resumable) + models
     │   ├── 01_common_toolkit.ipynb         shared functions (other notebooks %run it)
@@ -33,7 +39,7 @@ Project files/
     │   ├── 07_demo_hud_and_retrieval.ipynb teacher demo: HUD video, memory, queries
     │   ├── 08_headset_pi_capture.ipynb     runs ON THE RASPBERRY PI: camera, quality, privacy masking, send
     │   └── 09_headset_mac_memory_hud.ipynb runs on the MacBook: live memory, selection, HUD page
-    ├── cache/                            extracted features (lets 04–09 run in minutes)
+    ├── cache/                            clip list, fitted weights and thresholds; extracted features in `cache/features/` (lets 04–09 run in minutes)
     ├── data/own/                         your own recordings and headset sessions
     └── models/                           downloaded by 00
 ```
@@ -48,7 +54,7 @@ Because this folder is named `Codes`, the notebooks save results to `../outputs`
 |---|---|---|
 | train | ~80 % of the people in the official Charades-Ego train split | fitting weights, α, thresholds, learned selectors |
 | validation | the other ~20 % of those people | choosing the final selector and the answer threshold τ |
-| test | the official test split (846 clips, 28 people) | reported once, in notebook 05 |
+| test | the official test split (846 clips, 28 people in the full set; the committed results use the 63 clips of the sample-mode download) | reported once, in notebook 05 |
 
 ## Quick start (MacBook)
 
