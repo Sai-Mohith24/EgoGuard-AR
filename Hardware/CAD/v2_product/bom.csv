@@ -1,0 +1,16 @@
+type,item,qty,notes
+Printed,front_frame,1,"PETG, 0.2 mm layers, 4 walls, 40 % gyroid, tree supports under the pod and lens lips"
+Printed,camera_bezel,1,"PETG, 0.12 mm layers, print face down for a clean front"
+Printed,privacy_shutter,1,"PETG or PLA, contrasting colour (yellow) so it is visible"
+Printed,temple_right / temple_left,2,"PETG, on their side, 100 % infill (they flex)"
+Printed,"brow_cover, temple_cover",2,"PETG or TPU 95A, flat"
+Printed,"pi_pod_base, pi_pod_lid",2,"PETG (not PLA: the Pi can reach 60-70 °C), 20 % infill"
+Bought,Raspberry Pi 5 (2 GB or 4 GB) + Active Cooler,1,from the hardware plan
+Bought,Camera Module 3 Wide,1,from the hardware plan
+Bought,"Pi 5 camera cable 22-pin to 15-pin, 500 mm",1,length checked in section 9
+Bought,"M2 x 6 screws (bezel x4, temples x4)",8,"self-tapping into plastic, or M2 heat-set inserts"
+Bought,M2.5 x 5 screws (Pi) + M2.5 x 8 (lid),8,
+Bought,"25 mm elastic webbing, ~350 mm, + slide buckle",1,threads through temple slots and pod loops
+Bought,3 mm red LED + 330 Ω resistor + 2 jumper wires,1,"recording indicator, GPIO driven"
+Optional,"2 mm clear acrylic, 2 lenses",2,laser-cut from dxf/lens_2mm_acrylic_x2.dxf
+Bought,"Power bank 20,000 mAh 5 V/3 A + USB-C cable 1 m",1,"in a pocket, cable along the band"

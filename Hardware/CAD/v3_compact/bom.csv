@@ -1,0 +1,15 @@
+type,item,qty,notes
+Printed,frame_front,1,"PETG or PLA+, 0.12 mm layers, front face up, supports only inside the lens pockets"
+Printed,"temple_right, temple_left",2,"on their side, 100 % infill (they flex), 0.12 mm layers"
+Printed,"camera_back_cover, flex covers",3,"flat; glue the camera cover, press-fit the flex covers"
+Printed,"neck_pod_base, neck_pod_lid",2,"PETG (the Pi gets warm), 20 % infill"
+Bought,"Spy-style Pi camera, ~8.5 mm head, ~120° FOV, flex >= 200 mm (e.g. Arducam OV5647 or IMX219 miniature)",1,MEASURE head size before printing
+Bought,15-pin to 22-pin FFC joiner/adapter board (skip if the camera has a 22-pin connector),1,sits in the right temple pocket
+Bought,"Pi 5 camera cable 22-pin, 300 mm",1,joiner -> neck pod
+Bought,Raspberry Pi 5 + Active Cooler,1,as in the hardware plan
+Bought,"1.5 mm steel pins x 2, 10.5 mm long (cut from 1.5 mm silver-steel rod or a 1.5 mm drill-bit shank)",2,pressed into the frame knuckles
+Bought,"2.0 mm OD brass tube (about 1.6 mm ID), 2 pieces 3.4 mm long",2,glued into the temple knuckles with CA glue: the hinge bearing
+Bought,"1.8 mm red LED or 3 mm LED + 1.8 mm light pipe, 330 ohm resistor, 2 thin wires",1,recording light
+Bought,"M2.5 screws x 8, 2 mm cord ~700 mm",1,Pi standoffs and lid; neck cord
+Optional,"2 mm clear acrylic, laser-cut lenses x 2",2,from dxf/lens_2mm_acrylic_x2.dxf
+Bought,Power bank 5 V / 3 A + USB-C cable,1,in a pocket

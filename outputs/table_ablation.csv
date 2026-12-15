@@ -1,0 +1,10 @@
+method_group,sharp recall @5%,sharp recall @10%,Δ vs full model @10% (pp)
+EgoGuard (tuned w),72.54,90.63,0.0
+Abl: no N,75.93,90.47,-0.16
+Abl: no M,72.86,90.31,-0.32
+Abl: no O,72.54,90.63,0.0
+Abl: no Q,66.88,85.78,-4.85
+Abl: no safeguard,72.7,90.63,0.0
+Abl: no MMR,71.89,90.47,-0.16
+Abl: equal-time strata (α=1),73.67,90.31,-0.32
+"Abl: greedy, no strata (v1)",65.27,86.27,-4.36

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EgoGuard-AR glasses CAD</title>
+<meta name="claude:search" content="Interactive 3D CAD viewer of a smart-glasses headset prototype: a glasses frame with a forehead camera pod and a Raspberry Pi 5 enclosure on a back strap. Rotate, zoom, explode the parts and hide or show each one. Below are the printed parts with sizes, the bought parts and the assembly steps. Similar to an online STL or STEP model viewer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e8eef6);--sky:light-dark(#4fb3e8,#16324f);--soft:light-dark(#eef6fc,#122238);--line:light-dark(#d6e4ef,#24405f);--acc:#ff7a1a;--mut:light-dark(#4a5d75,#a9b8cc)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Outfit,Inter,sans-serif;font-weight:600;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(24px,3vw,32px);margin-bottom:14px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.top{background:var(--sky);color:#10223a;padding:26px 0 22px}
+:root[data-theme=dark] .top{color:#e8eef6}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .top{color:#e8eef6}}
+.top p{margin:10px 0 0;max-width:70ch;font-size:17px}
+.figs{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:18px}
+.figs b{display:block;font:600 28px/1.1 Outfit,Inter,sans-serif}.figs span{font-size:14px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:0;border-bottom:1px solid var(--line)}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}}
+#view{position:relative;height:min(62vh,600px);min-height:340px;background:radial-gradient(circle at 50% 40%,light-dark(#ffffff,#1b3150),light-dark(#e3eef7,#0b1726))}
+#view canvas{display:block;width:100%;height:100%;touch-action:none}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut)}
+.hint{position:absolute;left:12px;bottom:10px;font-size:13px;color:var(--mut)}
+.side{padding:18px 20px;background:var(--soft)}
+.side h3{font:600 15px Inter,sans-serif;margin:16px 0 8px}.side h3:first-child{margin-top:0}
+label{display:flex;align-items:center;gap:10px;min-height:36px;cursor:pointer;font-size:15px}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc)}
+input[type=range]{width:100%;accent-color:var(--acc);height:44px}
+.sw{width:14px;height:14px;border-radius:3px;flex:none}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+section{padding:34px 0;border-bottom:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mut)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:28px}
+ol{padding-left:22px;margin:0}li{margin-bottom:8px}
+.note{border-left:4px solid var(--acc);padding:10px 14px;background:var(--soft);margin-top:16px}
+code{font-size:14px;overflow-wrap:anywhere}
+pre,.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <h1>EgoGuard-AR glasses: the whole headset in CAD</h1>
+  <p>The camera looks out from a pod on the brow, tilted 20° down so your hands are in view. Its cable runs inside the right temple to a Raspberry Pi 5 in a vented pod on the back strap. Seven parts to 3D print, held together with M2 and M2.5 screws.</p>
+  <div class="figs">
+    <div><b>7</b><span>printed parts</span></div>
+    <div><b>140 mm</b><span>frame width</span></div>
+    <div><b>20°</b><span>camera tilt down</span></div>
+    <div><b>96 cm³</b><span>of plastic, under 120 g of PLA</span></div>
+  </div>
+</div></header>
+
+<div class="stage">
+  <div id="view"><div id="load">Loading the 3D model…</div><div class="hint">Drag to rotate · scroll or pinch to zoom · right-drag to pan</div></div>
+  <aside class="side">
+    <h3>Explode the parts</h3>
+    <input type="range" id="exp" min="0" max="1" step="0.01" value="0" aria-label="Explode parts">
+    <div class="btns"><button id="b-front">Front</button><button id="b-side">Side</button><button id="b-back">Back</button><button id="b-reset">3/4</button></div>
+    <h3>Show parts</h3>
+    <div id="toggles"></div>
+  </aside>
+</div>
+
+<main>
+<section><div class="wrap">
+  <h2>Seven parts to print</h2>
+  <p>PETG or PLA, 0.2 mm layers, 3 walls, 25 % infill. Every part fits a 220 × 220 mm bed. Lay each one flat on its largest face; only the camera pod needs supports, for its lens window.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Part</th><th>Size (mm)</th><th>What it does</th><th>Print</th></tr></thead><tbody id="parts"></tbody></table></div>
+</div></section>
+
+<section><div class="wrap grid2">
+  <div>
+    <h2>Bought parts it is built around</h2>
+    <div class="scroll"><table class="stack"><thead><tr><th>Part</th><th>Fit in the model</th></tr></thead><tbody id="bought"></tbody></table></div>
+  </div>
+  <div>
+    <h2>Assembly in eight steps</h2>
+    <ol id="steps"></ol>
+    <p class="note">Check these dimensions with calipers before printing: the camera's hole spacing and lens position, and the Pi 5's USB-C and camera-connector positions. Each is one number at the top of <code>egoguard_glasses.py</code>; change it and run the script again.</p>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Files on the MacBook</h2>
+  <p>In <code>Project files/Hardware/CAD</code>:</p>
+  <ul>
+    <li><code>exports/*.stl</code>: one file per printed part, ready for a slicer (Cura, PrusaSlicer, Bambu Studio).</li>
+    <li><code>exports/*.step</code> and <code>00_assembly_egoguard_glasses.step</code>: open in Fusion 360, Onshape, FreeCAD or SolidWorks to edit.</li>
+    <li><code>egoguard_glasses.py</code>: the parametric model (build123d). Change a number, then run <code>python egoguard_glasses.py &amp;&amp; python render.py</code> in <code>~/cad-venv</code>.</li>
+    <li><code>renders/*.png</code>: still images for slides.</li>
+  </ul>
+</div></section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
+<script>
+{
+const PARTS = [
+  ["01_frame_front", "Frame front", "140 × 17 × 46", "Holds two 2 mm plano lenses in a rebate; pin hinges, nose pads, two M2 holes for the camera pod", "Front face down"],
+  ["02_camera_pod", "Camera pod", "32 × 26 × 36", "Holds Camera Module 3 Wide on four M2 bosses, lens 20° down; screws to the brow from below", "Back down, supports"],
+  ["03_camera_pod_cover", "Camera pod cover", "32 × 2 × 32", "Closes the pod; slot lets the flat camera cable out", "Flat"],
+  ["04_temple_right_cable", "Right temple", "6 × 165 × 28", "17 mm channel on the inside carries the camera cable; slot for the 25 mm strap", "On its side"],
+  ["05_temple_left", "Left temple", "6 × 165 × 28", "Same without the channel", "On its side"],
+  ["06_pi_pod_base", "Pi pod base", "109 × 12 × 64", "Pi 5 on four M2.5 standoffs, USB-C power opening, strap loops on both ends", "Bottom down"],
+  ["07_pi_pod_lid", "Pi pod lid", "93 × 18 × 64", "Fan intake grille over the Active Cooler, side exhaust slots, camera-cable slot", "Top down"]
+];
+const BOUGHT = [
+  ["Raspberry Pi 5 (2 or 4 GB)", "85 × 56 mm, M2.5 holes on a 58 × 49 mm grid, 3 mm standoffs"],
+  ["Pi 5 Active Cooler", "24 mm of headroom above the board, grille over the fan"],
+  ["Camera Module 3 Wide", "25 × 24 mm board, M2 holes 21 × 12.5 mm, lens 9.5 mm below the top edge"],
+  ["Camera cable 22-to-15 pin, 500 mm", "Out of the pod's back, along the brow, inside the right temple, along the strap to the pod lid"],
+  ["Two plano lenses, 2 mm", "52.6 × 38.6 mm, radius 10.3 mm corners: laser-cut clear acrylic, or leave empty"],
+  ["25 mm elastic webbing, ~35 cm", "Through the temple slots and the pod's strap loops"],
+  ["Screws", "2 × M2 × 8 (pod), 4 × M2 × 6 (camera), 2 × M2 × 12 (hinge pins), 8 × M2.5 × 8 (Pi and lid)"],
+  ["USB-C power bank, 5 V / 3 A", "In a pocket, cable to the pod's USB-C opening"]
+];
+const STEPS = [
+  "Print the seven parts. Clean the lens rebates and run a 2 mm drill through the hinge holes.",
+  "Press the lenses into the rebates from the back; a drop of clear glue at each corner if loose.",
+  "Plug the 15-pin end of the cable into the camera, then screw the camera onto the pod bosses (M2 × 6) with the lens in the window.",
+  "Feed the cable out of the cover slot, close the cover, and screw the pod onto the brow from below (M2 × 8).",
+  "Fit the temples with M2 × 12 screws as hinge pins. Lay the cable along the brow and into the right temple channel with foam tape, leaving a 15 mm loop at the hinge.",
+  "Fit the Active Cooler, screw the Pi 5 into the pod base (M2.5), and plug the 22-pin end in with the contacts towards the board.",
+  "Pass the cable through the lid slot, close the lid (M2.5 × 8), and thread the webbing through the temple slots and the pod loops.",
+  "Connect the power bank, check rpicam-hello, then adjust the strap so the pod sits flat on the back of the head."
+];
+const COLORS = {"01":"#24262b","02":"#24262b","03":"#3d4249","04":"#2e3137","05":"#2e3137","06":"#2e3137","07":"#d96b1f"};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("parts").innerHTML = PARTS.map(p => `<tr><td><b>${esc(p[1])}</b></td><td>${esc(p[2])}</td><td>${esc(p[3])}</td><td>${esc(p[4])}</td></tr>`).join("");
+document.getElementById("bought").innerHTML = BOUGHT.map(b => `<tr><td><b>${esc(b[0])}</b></td><td>${esc(b[1])}</td></tr>`).join("");
+document.getElementById("steps").innerHTML = STEPS.map(s => `<li>${esc(s)}</li>`).join("");
+
+const GROUPS = [
+  ["Frame and lenses", n => n.startsWith("01") || n.startsWith("ref_lens"), "#24262b"],
+  ["Camera pod", n => n.startsWith("02") || n.startsWith("03") || n.startsWith("ref_camera"), "#3d4249"],
+  ["Temples and cable", n => n.startsWith("04") || n.startsWith("05") || n === "ref_cable", "#2e3137"],
+  ["Pi 5 pod", n => n.startsWith("06") || n.startsWith("07") || n.startsWith("ref_pi5"), "#d96b1f"],
+  ["Strap", n => n === "ref_strap", "#4d525c"]
+];
+// explode directions in model millimetres (x across, y forward, z up)
+const EXPLODE = n =>
+  n.startsWith("03") ? [0, -18, 40] : n.startsWith("02") || n.startsWith("ref_camera") ? [0, 6, 34] :
+  n.startsWith("ref_lens") ? [0, -16, 0] : n.startsWith("01") ? [0, 22, 0] :
+  n.startsWith("04") || n === "ref_cable" ? [-30, 0, 0] : n.startsWith("05") ? [30, 0, 0] :
+  n.startsWith("07") ? [0, -45, 0] : n.startsWith("ref_pi5") ? [0, -22, 0] : [0, 0, 0];
+
+const box = document.getElementById("view");
+if (!window.THREE || !THREE.GLTFLoader) {
+  document.getElementById("load").textContent = "The 3D viewer could not load. The parts and steps below still apply.";
+} else {
+  const renderer = new THREE.WebGLRenderer({antialias: true, alpha: true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  box.prepend(renderer.domElement);
+  const scene = new THREE.Scene();
+  const cam = new THREE.PerspectiveCamera(35, 1, 1, 5000);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x445566, 0.9));
+  const sun = new THREE.DirectionalLight(0xffffff, 0.9); sun.position.set(200, 300, 250); scene.add(sun);
+  const fill = new THREE.DirectionalLight(0xffffff, 0.4); fill.position.set(-250, 100, -200); scene.add(fill);
+  const ctl = new THREE.OrbitControls(cam, renderer.domElement);
+  ctl.enableDamping = true;
+  const target = new THREE.Vector3(0, 12, 110);
+  const views = {front: [0, 60, -320], side: [380, 40, 110], back: [0, 80, 520], reset: [280, 170, -210]};
+  const setView = v => { const p = views[v]; cam.position.set(p[0], p[1], p[2]); ctl.target.copy(target); ctl.update(); };
+  const nodes = [];
+  const resize = () => { const w = box.clientWidth, h = box.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
+  const ro = new ResizeObserver(resize); ro.observe(box);
+
+  new THREE.GLTFLoader().load("model.json", g => {
+    document.getElementById("load").remove();
+    g.scene.traverse(o => {
+      if (!o.isMesh) return;
+      const name = o.name || o.parent.name;
+      const old = o.material;
+      const glass = name.startsWith("ref_lens");
+      o.material = new THREE.MeshStandardMaterial({
+        color: old.color || 0x888888, vertexColors: !!o.geometry.attributes.color,
+        metalness: name.startsWith("ref_pi5_active") ? 0.6 : 0.05, roughness: glass ? 0.1 : 0.55,
+        transparent: glass, opacity: glass ? 0.35 : 1, side: THREE.DoubleSide, flatShading: false});
+      o.geometry.computeVertexNormals();
+      const d = EXPLODE(name);
+      nodes.push({o, name, base: o.position.clone(), dir: new THREE.Vector3(d[0], d[2], -d[1])});
+    });
+    scene.add(g.scene);
+    document.getElementById("toggles").innerHTML = GROUPS.map((gr, i) =>
+      `<label><input type="checkbox" id="g${i}" checked><span class="sw" style="background:${gr[2]}"></span>${esc(gr[0])}</label>`).join("");
+    GROUPS.forEach((gr, i) => document.getElementById("g" + i).addEventListener("change", e => {
+      nodes.filter(n => gr[1](n.name)).forEach(n => n.o.visible = e.target.checked);
+    }));
+    setView("reset");
+  }, x => {
+    const el = document.getElementById("load"); if (el && x.loaded) el.textContent = `Loading the 3D model… ${Math.round(x.loaded / 1024)} KB`;
+  }, () => { const el = document.getElementById("load"); if (el) el.textContent = "The model file could not be loaded."; });
+
+  document.getElementById("exp").addEventListener("input", e => {
+    const k = +e.target.value;
+    nodes.forEach(n => n.o.position.copy(n.base).addScaledVector(n.dir, k));
+  });
+  ["front", "side", "back", "reset"].forEach(v => document.getElementById("b-" + v).addEventListener("click", () => setView(v)));
+  resize(); setView("reset");
+  const loop = () => { ctl.update(); renderer.render(scene, cam); requestAnimationFrame(loop); };
+  loop();
+}
+}
+</script>
+</body>
+</html>

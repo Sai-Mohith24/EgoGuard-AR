@@ -1,0 +1,6 @@
+strategy,region_recall,missed_redaction,text_pixel_coverage,card_coverage,mask_IoU,over_masking,frames_rejected,readable_chars_before,readable_chars_after
+opaque + 15% dilation (ours),0.967,0.033,0.994,0.449,0.282,0.148,0.1,0.95,0.0
+"opaque, no dilation",0.967,0.033,0.994,0.333,0.236,0.091,0.042,0.95,0.0
+strong blur σ=6 + 15% dilation,0.967,0.033,0.994,0.449,0.282,0.148,0.1,0.95,0.0
+light blur σ=2 + 15% dilation,0.967,0.033,0.994,0.449,0.282,0.148,0.1,0.95,0.273
+pixelate + 15% dilation,0.967,0.033,0.994,0.449,0.282,0.148,0.1,0.95,0.001

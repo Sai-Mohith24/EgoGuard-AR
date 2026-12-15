@@ -1,0 +1,25 @@
+# --- Never commit the dataset (Charades-Ego: non-commercial, no redistribution) ---
+Dataset/
+Codes/data/charades/
+# Per-frame features derived from the dataset videos (regenerate with notebook 03)
+Codes/cache/features/
+
+# Local backups, downloaded models, own recordings (may show people)
+backup_*/
+Codes/models/
+Codes/data/own/*
+!Codes/data/own/README.txt
+
+# Python / Jupyter / OS clutter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+venv/
+.venv/
+*-venv/
+.DS_Store
+
+# Large files GitHub rejects (>100 MB): use Git LFS if ever needed
+*.zip
+*.tar
+*.tar.gz

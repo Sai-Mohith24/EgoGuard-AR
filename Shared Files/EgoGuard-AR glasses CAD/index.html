@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EgoGuard-AR glasses CAD</title>
+<meta name="claude:search" content="Interactive 3D CAD viewer of compact smart glasses with a tiny camera in the middle of the bridge, folding hinges and a hidden camera cable, plus a small neck pod holding a Raspberry Pi 5. Rotate, zoom, fold the temples, explode the parts and show or hide each group. Below are the printed parts, a shopping list with prices and Amazon India links, and assembly steps. Similar to an online STL or STEP model viewer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e8eef6);--sky:light-dark(#4fb3e8,#16324f);--soft:light-dark(#eef6fc,#122238);--line:light-dark(#d6e4ef,#24405f);--acc:#ff7a1a;--mut:light-dark(#4a5d75,#a9b8cc)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Outfit,Inter,sans-serif;font-weight:600;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(24px,3vw,32px);margin-bottom:14px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.top{background:var(--sky);color:#10223a;padding:26px 0 22px}
+:root[data-theme=dark] .top{color:#e8eef6}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .top{color:#e8eef6}}
+.top p{margin:10px 0 0;max-width:72ch;font-size:17px}
+.figs{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:18px}
+.figs b{display:block;font:600 28px/1.1 Outfit,Inter,sans-serif}.figs span{font-size:14px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 300px;border-bottom:1px solid var(--line)}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}}
+#view{position:relative;height:min(62vh,600px);min-height:340px;background:radial-gradient(circle at 50% 40%,light-dark(#ffffff,#1b3150),light-dark(#e3eef7,#0b1726))}
+#view canvas{display:block;width:100%;height:100%;touch-action:none}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut)}
+.hint{position:absolute;left:12px;bottom:10px;font-size:13px;color:var(--mut)}
+.side{padding:18px 20px;background:var(--soft)}
+.side h3{font:600 15px Inter,sans-serif;margin:16px 0 4px}.side h3:first-child{margin-top:0}
+label{display:flex;align-items:center;gap:10px;min-height:36px;cursor:pointer;font-size:15px}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc)}
+input[type=range]{width:100%;accent-color:var(--acc);height:44px}
+.sw{width:14px;height:14px;border-radius:3px;flex:none}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+section{padding:34px 0;border-bottom:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mut)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:28px}
+ol{padding-left:22px;margin:0}li{margin-bottom:8px}
+.note{border-left:4px solid var(--acc);padding:10px 14px;background:var(--soft);margin-top:16px}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.cmp div{background:var(--soft);padding:14px 16px;border-radius:10px}
+.cmp b{display:block;margin-bottom:4px}
+code{font-size:14px;overflow-wrap:anywhere}
+pre,.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <h1>EgoGuard-AR compact glasses: everyday size, camera in the middle</h1>
+  <p>An 8.5 mm camera sits in a small bump in the centre of the bridge, tilted 20° down so your hands are in view. Its flat cable is hidden in a channel in the top bar and the right temple, passes inside the folding hinge, and leaves behind the right ear for a small Raspberry Pi 5 pod worn at the neck.</p>
+  <p><a href="#buy" style="color:inherit;font-weight:600">Jump to the shopping list with prices and Amazon links</a></p>
+  <div class="figs">
+    <div><b>147 mm</b><span>front width (Wayfarer 50-22 size)</span></div>
+    <div><b>≈46 g</b><span>glasses with lenses and camera</span></div>
+    <div><b>8.5 mm</b><span>camera head in the bridge</span></div>
+    <div><b>Folds flat</b><span>temples stack, brass-bushed hinges</span></div>
+  </div>
+</div></header>
+
+<div class="stage">
+  <div id="view"><div id="load">Loading the 3D model…</div><div class="hint">Drag to rotate · scroll or pinch to zoom · right-drag to pan</div></div>
+  <aside class="side">
+    <h3>Fold the temples</h3>
+    <input type="range" id="fold" min="0" max="1" step="0.01" value="0" aria-label="Fold temples">
+    <h3>Explode the parts</h3>
+    <input type="range" id="exp" min="0" max="1" step="0.01" value="0" aria-label="Explode parts">
+    <div class="btns"><button id="b-front">Front</button><button id="b-side">Side</button><button id="b-back">Back</button><button id="b-reset">3/4</button></div>
+    <h3>Show parts</h3>
+    <div id="toggles"></div>
+  </aside>
+</div>
+
+<main>
+<section id="buy"><div class="wrap">
+  <h2>Shopping list for the team</h2>
+  <p>Everything needed to build one pair, with a price and an Amazon India link. <b id="total"></b></p>
+  <p class="note">Prices are approximate, checked on 15 Dec 2026. Amazon pages can't be read directly from where this list was made, so prices come from price trackers and other Indian shops (see the "Price from" column). Where no exact Amazon listing could be confirmed, the link opens an Amazon search for the right item. Check the price and specs before ordering. Tick what you already have, such as the power bank, microSD card or filament from the lab, and the total updates.</p>
+  <div class="btns" style="margin:12px 0"><button id="copy">Copy list as text</button><span id="copied" aria-live="polite" style="align-self:center;color:var(--mut)"></span></div>
+  <div class="scroll"><table class="stack"><thead><tr><th>Have it</th><th>Part</th><th>Qty</th><th>Price (₹)</th><th>Price from</th><th>Order</th><th>Why it is needed</th></tr></thead><tbody id="buylist"></tbody></table></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>What shrank, and what could not</h2>
+  <div class="cmp" id="cmp"></div>
+  <p class="note">Measure your camera with calipers before printing. Some spy-style camera boards are wider than the 8.5 mm head assumed here (one shop lists 11.5 mm). Head size, lens diameter and flex width are typical published values for spy-style Pi cameras, not measured. Each is one number in section 2 of <code>11_glasses_compact_cad.ipynb</code>; change it and run the notebook again.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Eight parts to print</h2>
+  <p>PETG or PLA+, 0.12 mm layers for the glasses, 100 % infill for the temples so they flex without cracking. Every part fits a 220 × 220 mm bed.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Part</th><th>Size (mm)</th><th>What it does</th><th>Print</th></tr></thead><tbody id="parts"></tbody></table></div>
+</div></section>
+
+<section><div class="wrap grid2">
+  <div>
+    <h2>How the bought parts fit</h2>
+    <div class="scroll"><table class="stack"><thead><tr><th>Part</th><th>Fit in the model</th></tr></thead><tbody id="bought"></tbody></table></div>
+  </div>
+  <div>
+    <h2>Assembly in eight steps</h2>
+    <ol id="steps"></ol>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Files</h2>
+  <ul>
+    <li><code>Codes/11_glasses_compact_cad.ipynb</code>: the parametric model (CadQuery) with fit checks, fold check, weights and renders saved in the notebook.</li>
+    <li><code>Hardware/CAD/v3_compact/stl/*.stl</code>: one file per printed part, already laid flat for the slicer.</li>
+    <li><code>Hardware/CAD/v3_compact/step/</code>: each part plus the glasses and neck-pod assemblies, for Fusion 360, Onshape, FreeCAD or SolidWorks.</li>
+    <li><code>Hardware/CAD/v3_compact/renders/*.png</code> for slides, <code>dxf/</code> for laser-cut lenses, <code>bom.csv</code>.</li>
+    <li>The earlier strap headset (v1, v2) stays in <code>Hardware/CAD</code> and <code>Hardware/CAD/v2_product</code>.</li>
+  </ul>
+</div></section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
+<script>
+{
+const CMP = [
+  ["Glasses: shrank", "Wayfarer-size front 5 mm thick, 5 × 11 mm temples, folding hinges, about 46 g with acrylic lenses (Ray-Ban Meta is about 49 g)."],
+  ["Camera: shrank", "Camera Module 3 (25 × 24 mm board) swapped for a spy-style Pi camera with an 8.5 mm head on a flex cable, about 120° wide. Fixed focus; 640 × 480 at 2 fps is all the pipeline uses."],
+  ["Hinge: revised", "Steel pin turning in a glued-in brass sleeve, 0.3 mm knuckle gaps and an open stop, so it does not creak or crack. Closing: the right temple folds to 92° against the frame, the left to 86° on top of it, so they never cross."],
+  ["Computer and battery: could not", "A Pi 5 with its cooler is about 85 × 56 × 24 mm and 65 g. Ray-Ban Meta fits everything in the frame with a custom Qualcomm chip on a tiny flexible board, which a student cannot buy. So the Pi lives in a 91 g neck pod, and the power bank in a pocket."]
+];
+const PARTS = [
+  ["Frame front", "144 × 55 × 14", "Lenses in a 2 mm pocket, camera pocket tilted 20° down, LED hole beside the camera, flex channel in the top bar, top and bottom hinge knuckles, nose pads", "Front face up, supports in the lens pockets"],
+  ["Right temple", "147 × 33 × 8", "Middle hinge knuckle, flex channel on the inside, pocket in front of the ear for the cable joiner, cable exit underneath", "On its side"],
+  ["Left temple", "147 × 33 × 8", "Same shape without the channel", "On its side"],
+  ["Camera back cover", "9 × 9 × 1", "Glued behind the camera head", "Flat"],
+  ["Front flex cover", "59 × 8 × 1", "Press-fits over the top-bar channel", "Flat"],
+  ["Temple flex cover", "107 × 15 × 1", "Closes the temple channel and the joiner pocket", "Flat"],
+  ["Neck pod base", "106 × 63 × 31", "Pi 5 on M2.5 standoffs, USB-C, service window, cord eyelets, collar clip", "Bottom down, PETG"],
+  ["Neck pod lid", "92 × 63 × 4", "Grille over the Active Cooler fan, 22-pin cable slot", "Top down"]
+];
+const BOUGHT = [
+  ["Spy-style Pi camera, ~8.5 mm head, ~120°, flex at least 200 mm", "Slides into the bridge pocket from behind; flex runs 171 mm to the joiner"],
+  ["15-pin to 22-pin flex joiner", "In the right temple pocket (not needed if the camera has a 22-pin end)"],
+  ["Pi 5 camera cable, 22-pin, 300 mm", "Joiner to neck pod, about 240 mm of path"],
+  ["Raspberry Pi 5 + Active Cooler", "In the neck pod, unchanged from the hardware plan"],
+  ["Two 1.5 mm steel pins, 10.5 mm", "Pressed into the frame knuckles"],
+  ["2 mm brass tube, two 3.4 mm pieces", "Glued into the temple knuckles: a metal bearing, so the hinge turns smoothly and quietly"],
+  ["Red LED or 1.8 mm light pipe", "Recording light beside the camera"],
+  ["2 mm clear acrylic lenses", "Laser-cut from the DXF, or leave empty"],
+  ["Power bank 5 V / 3 A", "In a pocket, USB-C to the pod"]
+];
+const STEPS = [
+  "Print the parts. Test-fit the camera head; if loose or tight, change the camera size in the notebook and reprint only the frame.",
+  "Push the camera into its pocket from behind, lens forward, and glue the back cover.",
+  "Lay the flex in the top-bar channel and press in the cover strip, leaving a small loop at the right hinge.",
+  "Glue a piece of brass tube into each temple knuckle, line up the knuckles, press in the steel pin, add a drop of light oil.",
+  "Lay the flex in the right temple channel and plug it into the joiner in the pocket.",
+  "Plug the 300 mm cable into the joiner, run it out under the pocket, and press on the temple cover.",
+  "Glue the LED beside the camera and run its two thin wires with the flex.",
+  "Fit the Pi 5 and cooler in the neck pod, plug in the cable, close the lid, thread the cord, then check with rpicam-still."
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const BUY = [
+  ["Raspberry Pi 5, 2 GB", 1, 9089, "Amazon (price tracker)", "https://www.amazon.in/Raspberry-Pi-Quad-Core-Cortex-A76-Bluetooth/dp/B0GBW5M8N8", "The computer in the neck pod: capture, blur check, privacy masking"],
+  ["Raspberry Pi Active Cooler (official, SC1148)", 1, 700, "Estimate (₹600-800)", "https://www.amazon.in/Raspberry-Pi-Active-Cooler/dp/B0CLXZBR5P", "Stops the Pi slowing down when hot"],
+  ["Mini 'spy' camera for Pi, OV5647 5 MP, wide angle, on a flex cable", 1, 2479, "Robu.in (Arducam 160°)", "https://www.amazon.in/s?k=arducam+ov5647+spy+camera+wide+angle", "The camera in the bridge. Prefer about 120°; 160° works but is fisheye. Measure the head before printing"],
+  ["Camera cable 15-pin to 22-pin, 30 cm (for Pi 5)", 1, 400, "Estimate", "https://www.amazon.in/s?k=15+pin+to+22+pin+camera+cable", "From behind the ear down to the neck pod"],
+  ["15-pin FFC joiner / extension adapter board", 1, 150, "Estimate", "https://www.amazon.in/s?k=15+pin+ffc+extension+adapter+board", "Joins the camera flex to the long cable, inside the right temple"],
+  ["SanDisk Ultra microSD, 64 GB", 1, 1549, "Amazon (price tracker)", "https://www.amazon.in/s?k=sandisk+ultra+64gb+microsd", "Raspberry Pi OS and the session folder"],
+  ["Power bank 20,000 mAh, 22.5 W (5 V / 3 A)", 1, 1899, "Flipkart (Ambrane)", "https://www.amazon.in/s?k=ambrane+20000mah+22.5w+power+bank", "Powers the Pi from a pocket"],
+  ["USB-C to USB-C cable, 1 m", 1, 200, "Estimate", "https://www.amazon.in/s?k=usb+c+to+usb+c+cable+1m+3a", "Power bank to neck pod"],
+  ["M2.5 brass standoff and screw kit", 1, 500, "Estimate", "https://www.amazon.in/Geekworm-Raspberry-Standoff-Storage-Accessories/dp/B0756CW6Y2", "Screws the Pi and the lid in the neck pod"],
+  ["Brass tube, 2 mm outer diameter", 1, 300, "Estimate", "https://www.amazon.in/s?k=brass+tube+2mm", "Hinge bearings: two 3.4 mm pieces glued into the temple knuckles"],
+  ["Steel rod 1.5 mm (silver steel or piano wire)", 1, 200, "Estimate", "https://www.amazon.in/s?k=1.5mm+steel+rod", "Hinge pins: two 10.5 mm pieces"],
+  ["3 mm red LEDs with 330 Ω resistors", 1, 150, "Estimate", "https://www.amazon.in/s?k=3mm+red+led+with+resistor", "Recording light beside the camera"],
+  ["Thin wire, 30 AWG", 1, 150, "Estimate", "https://www.amazon.in/s?k=30+awg+wire+wrapping", "LED wires running with the camera flex"],
+  ["PETG filament 1.75 mm, 1 kg, black", 1, 1400, "Estimate (₹1,200-1,600)", "https://www.amazon.in/s?k=petg+filament+1.75mm+1kg+black", "All printed parts use about 60 g; skip if the lab printer has filament"],
+  ["Clear acrylic sheet, 2 mm, A4", 1, 300, "Estimate", "https://www.amazon.in/s?k=2mm+clear+acrylic+sheet+a4", "Demo lenses, laser-cut from the DXF (optional)"],
+  ["Instant glue (cyanoacrylate)", 1, 100, "Estimate", "https://www.amazon.in/s?k=fevikwik", "Brass tubes, camera cover, LED"],
+  ["2 mm cord or lanyard", 1, 100, "Estimate", "https://www.amazon.in/s?k=lanyard+cord+2mm", "Hangs the neck pod"]
+];
+const inr = n => "₹" + n.toLocaleString("en-IN");
+let have = {};
+try { have = JSON.parse(localStorage.getItem("egoguard-have") || "{}"); } catch (e) {}
+const drawBuy = () => {
+  document.getElementById("buylist").innerHTML = BUY.map((b, i) => `<tr><td><input type="checkbox" data-i="${i}" aria-label="Already have ${esc(b[0])}" ${have[i] ? "checked" : ""}></td><td><b>${esc(b[0])}</b></td><td>${b[1]}</td><td>${inr(b[2] * b[1])}</td><td>${esc(b[3])}</td><td><a href="${esc(b[4])}" target="_blank" rel="noopener">Amazon.in</a></td><td>${esc(b[5])}</td></tr>`).join("");
+  const all = BUY.reduce((t, b) => t + b[2] * b[1], 0), left = BUY.reduce((t, b, i) => t + (have[i] ? 0 : b[2] * b[1]), 0);
+  document.getElementById("total").textContent = `Total about ${inr(all)}` + (left < all ? `; still to buy about ${inr(left)}.` : ".");
+};
+drawBuy();
+document.getElementById("buylist").addEventListener("change", e => {
+  const i = e.target.dataset.i; if (i === undefined) return;
+  have[i] = e.target.checked;
+  try { localStorage.setItem("egoguard-have", JSON.stringify(have)); } catch (err) {}
+  drawBuy();
+});
+document.getElementById("copy").addEventListener("click", () => {
+  const txt = "EgoGuard-AR compact glasses: parts list (prices approx., Dec 2026)\n" +
+    BUY.map((b, i) => `${have[i] ? "[have] " : ""}${b[0]} x${b[1]}: ${inr(b[2] * b[1])} - ${b[4]}`).join("\n") +
+    "\n" + document.getElementById("total").textContent;
+  navigator.clipboard.writeText(txt).then(() => document.getElementById("copied").textContent = "Copied")
+    .catch(() => document.getElementById("copied").textContent = "Copy was blocked; select the table instead");
+});
+document.getElementById("cmp").innerHTML = CMP.map(c => `<div><b>${esc(c[0])}</b>${esc(c[1])}</div>`).join("");
+document.getElementById("parts").innerHTML = PARTS.map(p => `<tr><td><b>${esc(p[0])}</b></td><td>${esc(p[1])}</td><td>${esc(p[2])}</td><td>${esc(p[3])}</td></tr>`).join("");
+document.getElementById("bought").innerHTML = BOUGHT.map(b => `<tr><td><b>${esc(b[0])}</b></td><td>${esc(b[1])}</td></tr>`).join("");
+document.getElementById("steps").innerHTML = STEPS.map(s => `<li>${esc(s)}</li>`).join("");
+
+const GROUPS = [
+  ["Frame and lenses", n => n.startsWith("frame_front") || n.startsWith("lens_"), "#1f1f24", true],
+  ["Camera and hidden flex", n => n.startsWith("spy_camera") || n.startsWith("camera_") || n.startsWith("flex_cover_front"), "#1a8c33", true],
+  ["Temples and hinges", n => n.startsWith("temple_") || n.startsWith("flex_cover_temple") || n.startsWith("hinge_"), "#4d4d54", true],
+  ["Neck pod and cable", n => n.startsWith("neck_pod") || n.startsWith("raspberry") || n.startsWith("pod_cable"), "#3373b3", false]
+];
+// explode directions in model millimetres (x right, y forward, z up)
+const EXPLODE = n =>
+  n.startsWith("camera_back_cover") ? [0, -22, 0] : n.startsWith("spy_camera") ? [0, -12, 0] :
+  n.startsWith("camera_flex") ? [0, -8, 6] : n.startsWith("flex_cover_front") ? [0, -14, 8] :
+  n.startsWith("temple_right") ? [18, -20, 0] : n.startsWith("flex_cover_temple") ? [30, -20, 14] :
+  n.startsWith("temple_left") ? [-18, -20, 0] : n.startsWith("lens_") ? [0, -30, -35] :
+  n.startsWith("neck_pod_lid") ? [0, -30, 0] : n.startsWith("raspberry") ? [0, -15, 0] : [0, 0, 0];
+// hinge pins (model mm): x = ±69.8, y = -7.1; vertical axis. The right temple folds first to 92°,
+// then the left folds to 86° and rests behind it, like ordinary glasses.
+const FOLD = n => n.startsWith("temple_right") || n.startsWith("flex_cover_temple") || n.startsWith("hinge_sleeve_right") ? 1
+  : n.startsWith("temple_left") || n.startsWith("hinge_sleeve_left") ? -1 : 0;
+const HINGE = s => new THREE.Vector3(69.8 * s, 0, 7.1);   // glTF axes: x, z(up)->y, -y->z
+const ANGLE = (s, f) => s > 0 ? 92 * Math.min(1, f * 2) : 86 * Math.max(0, f * 2 - 1);
+
+const box = document.getElementById("view");
+if (!window.THREE || !THREE.GLTFLoader) {
+  document.getElementById("load").textContent = "The 3D viewer could not load. The parts and steps below still apply.";
+} else {
+  const renderer = new THREE.WebGLRenderer({antialias: true, alpha: true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  box.prepend(renderer.domElement);
+  const scene = new THREE.Scene();
+  const cam = new THREE.PerspectiveCamera(35, 1, 1, 5000);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x445566, 0.9));
+  const sun = new THREE.DirectionalLight(0xffffff, 0.9); sun.position.set(200, 300, -250); scene.add(sun);
+  const fill = new THREE.DirectionalLight(0xffffff, 0.45); fill.position.set(-250, 100, 200); scene.add(fill);
+  const ctl = new THREE.OrbitControls(cam, renderer.domElement);
+  ctl.enableDamping = true;
+  const target = new THREE.Vector3(0, 12, 60);
+  const views = {front: [0, 30, -260], side: [330, 20, 60], back: [0, 90, 380], reset: [230, 120, -170]};
+  const setView = v => { const p = views[v]; cam.position.set(p[0], p[1], p[2]); ctl.target.copy(target); ctl.update(); };
+  const nodes = [];
+  let ex = 0, fold = 0;
+  const yAxis = new THREE.Vector3(0, 1, 0);
+  const place = () => nodes.forEach(n => {
+    const pos = n.base.clone().addScaledVector(n.dir, ex), q = n.baseQ.clone();
+    if (n.fold) {   // rotate about the hinge pin: pos' = p + R(pos - p), q' = R q
+      const r = new THREE.Quaternion().setFromAxisAngle(yAxis, -n.fold * ANGLE(n.fold, fold) * Math.PI / 180);
+      const p = HINGE(n.fold);
+      pos.sub(p).applyQuaternion(r).add(p); q.premultiply(r);
+    }
+    n.o.quaternion.copy(q); n.o.position.copy(pos);
+    if (n.hideFolded) n.o.visible = n.groupOn && fold < 0.02;
+  });
+  const resize = () => { const w = box.clientWidth, h = box.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
+  const ro = new ResizeObserver(resize); ro.observe(box);
+
+  const onModel = g => {
+    document.getElementById("load").remove();
+    const meshes = [];
+    g.scene.traverse(o => { if (o.isMesh) meshes.push(o); });
+    meshes.forEach(o => {
+      let name = o.name, p = o.parent;
+      while (p && !GROUPS.some(gr => gr[1](name))) { name = p.name || name; p = p.parent; }
+      scene.attach(o);
+      const old = o.material, glass = name.startsWith("lens_");
+      o.material = new THREE.MeshStandardMaterial({
+        color: old.color || 0x888888, metalness: 0.05, roughness: glass ? 0.1 : 0.5,
+        transparent: glass, opacity: glass ? 0.35 : 1, side: THREE.DoubleSide});
+      o.geometry.computeVertexNormals();
+      const d = EXPLODE(name), gi = GROUPS.findIndex(gr => gr[1](name));
+      nodes.push({o, name, gi, groupOn: gi < 0 ? true : GROUPS[gi][3], base: o.position.clone(),
+                  baseQ: o.quaternion.clone(), dir: new THREE.Vector3(d[0], d[2], -d[1]), fold: FOLD(name),
+                  hideFolded: name.startsWith("camera_flex") || name.startsWith("pod_cable")});
+    });
+    nodes.forEach(n => { n.o.visible = n.groupOn; });
+    document.getElementById("toggles").innerHTML = GROUPS.map((gr, i) =>
+      `<label><input type="checkbox" id="g${i}" ${gr[3] ? "checked" : ""}><span class="sw" style="background:${gr[2]}"></span>${esc(gr[0])}</label>`).join("");
+    GROUPS.forEach((gr, i) => document.getElementById("g" + i).addEventListener("change", e => {
+      nodes.filter(n => n.gi === i).forEach(n => { n.groupOn = e.target.checked; n.o.visible = e.target.checked; });
+      place();
+    }));
+    place(); setView("reset");
+  };
+  const fail = () => { const el = document.getElementById("load"); if (el) el.textContent = "The model file could not be loaded."; };
+  // The model is a binary glTF (GLB) stored as base64 in a JSON file and parsed in memory,
+  // because the viewer's security policy blocks the data: URLs a plain .gltf would fetch.
+  fetch("model_glb.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => {
+    const bin = atob(j.glb_base64), buf = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
+    new THREE.GLTFLoader().parse(buf.buffer, "", onModel, fail);
+  }).catch(fail);
+
+  document.getElementById("exp").addEventListener("input", e => { ex = +e.target.value; place(); });
+  document.getElementById("fold").addEventListener("input", e => { fold = +e.target.value; place(); });
+  ["front", "side", "back", "reset"].forEach(v => document.getElementById("b-" + v).addEventListener("click", () => setView(v)));
+  resize(); setView("reset");
+  const loop = () => { ctl.update(); renderer.render(scene, cam); requestAnimationFrame(loop); };
+  loop();
+}
+}
+</script>
+</body>
+</html>
