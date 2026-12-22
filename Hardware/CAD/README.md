@@ -5,6 +5,9 @@ camera tilted 20° down. The Camera Module 3 Wide cable runs inside the right te
 with its Active Cooler sits in a vented pod on a 25 mm back strap, powered from a USB-C power bank in
 a pocket.
 
+Headset bill of materials, build steps and the later designs (version 2 in `v2_product/`, version 3 in
+`v3_compact/`) are described in [docs/HARDWARE.md](../../docs/HARDWARE.md).
+
 3D viewer (private to you until you share it): https://claude.ai/artifact/BKjism31vRVofU9W9AJ7QU
 
 ## Files
