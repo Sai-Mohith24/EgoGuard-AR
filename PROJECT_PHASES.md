@@ -40,9 +40,9 @@ flowchart TD
 
 | Phase | Name | Primary Owner | Primary Artefacts | Status |
 |---|---|---|---|---|
-| 1 | Environment Setup & Compatibility Audit | Both | Working venv, kernel `egoguard`, `ffmpeg` | Pending |
-| 2 | Data & Model Acquisition | Pushpak / Enku | `Codes/models/`, `Dataset/` (sample → full) | Pending |
-| 3 | Foundations & Classical CV Verification | Enku | Notebooks `01`–`02`, blur & motion tables | Pilot done |
+| 1 | Environment Setup & Compatibility Audit | Both | Working venv, kernel `egoguard`, `ffmpeg` | Completed (23 Dec 2026) |
+| 2 | Data & Model Acquisition | Pushpak / Enku | `Codes/models/`, `Dataset/` (sample → full) | Completed (23 Dec 2026 — sample mode; full optional) |
+| 3 | Foundations & Classical CV Verification | Enku | Notebooks `01`–`02`, blur & motion tables | In progress |
 | 4 | Clean Person-Wise Split & Feature Extraction | Pushpak | `clip_list.csv`, `cache/features/`, latency table | In progress (pilot only) |
 | 5 | Clean Baseline, Evaluation & Repo Sync (M1) | Both | Notebooks `04`–`05`, `weights.json`, `findings.txt` | Needs clean re-run |
 | 6 | Privacy Gate Hardening & Stress Test | Enku | Notebook `06`, upgraded face/doc detectors | Pilot done (synthetic) |

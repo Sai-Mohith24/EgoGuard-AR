@@ -2,7 +2,7 @@
 numpy>=2.0
 pandas>=2.2
 opencv-python-headless>=4.10
-torch>=2.3
+torch>=2.3,<2.16      # 2.16 removed torch.jit.load (needed for mobileclip_blt.ts)
 open_clip_torch>=2.26
 timm>=1.0
 ultralytics>=8.3
