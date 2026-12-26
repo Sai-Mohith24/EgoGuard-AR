@@ -1,0 +1,10 @@
+Test set: 63 clips, 619 interaction events, people never seen in training.
+Final selector (chosen on validation): EgoGuard (tuned w).
+Full privacy-screened memory keeps 87.8 % of frames with evidence recall 98.7 % (sharp 96.9 %).
+At 10 % of frames: EgoGuard (tuned w) evidence recall 91.3 % (loss 7.4 pp), Uniform 94.2 % (loss 4.5 pp).
+Sharp evidence recall at 10 %: EgoGuard (tuned w) 90.6 % vs Uniform 86.9 % (+3.7 pp, 95 % CI -0.7 … +9.0, Wilcoxon p = 0.357: not significant).
+Plain evidence recall difference at 10 %: -2.9 pp (95 % CI -6.0 … +0.0: not significant).
+Best method on sharp evidence at 10 % (excluding ablations): EgoGuard (tuned w).
+H1 (≤ 10 % of frames with ≤ 5 pp evidence loss): NOT supported for EgoGuard (tuned w); met by Uniform.
+Largest ablation drop at 10 %: Abl: no Q (-4.8 pp).
+Retrieval at 10 %: EgoGuard (tuned w) R@1 66.1 % / R@3 92.0 %, Uniform R@1 71.1 % / R@3 90.9 %.

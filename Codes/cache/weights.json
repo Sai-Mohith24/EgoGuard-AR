@@ -1,1 +1,1 @@
-{"w_tuned": [0.2, 0.1, 0.0, 0.7], "alpha": 0.5, "w_default": [0.35, 0.2, 0.3, 0.15]}
+{"w_tuned": [0.2, 0.1, 0.0, 0.7], "alpha": 0.5, "w_default": [0.35, 0.2, 0.3, 0.15], "final_method": "EgoGuard (tuned w)", "best_learned": "LogReg (13 features)"}
