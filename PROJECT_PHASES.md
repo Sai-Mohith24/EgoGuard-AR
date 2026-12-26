@@ -43,8 +43,8 @@ flowchart TD
 | 1 | Environment Setup & Compatibility Audit | Both | Working venv, kernel `egoguard`, `ffmpeg` | Completed (23 Dec 2026) |
 | 2 | Data & Model Acquisition | Pushpak / Enku | `Codes/models/`, `Dataset/` (sample → full) | Completed (23 Dec 2026 — sample mode; full optional) |
 | 3 | Foundations & Classical CV Verification | Enku | Notebooks `01`–`02`, blur & motion tables | Completed (24 Dec 2026) |
-| 4 | Clean Person-Wise Split & Feature Extraction | Pushpak | `clip_list.csv`, `cache/features/`, latency table | In progress |
-| 5 | Clean Baseline, Evaluation & Repo Sync (M1) | Both | Notebooks `04`–`05`, `weights.json`, `findings.txt` | Needs clean re-run |
+| 4 | Clean Person-Wise Split & Feature Extraction | Pushpak | `clip_list.csv`, `cache/features/`, latency table | Completed (26 Dec 2026 — 282/282 clips) |
+| 5 | Clean Baseline, Evaluation & Repo Sync (M1) | Both | Notebooks `04`–`05`, `weights.json`, `findings.txt` | In progress |
 | 6 | Privacy Gate Hardening & Stress Test | Enku | Notebook `06`, upgraded face/doc detectors | Pilot done (synthetic) |
 | 7 | Retrieval, Abstention & HUD Demo v1 | Pushpak | Notebook `07`, `retrieval_tau.json`, HUD video | Pilot done |
 | 8 | Headset Software Loopback Validation | Both | Notebooks `08`–`09`, `outputs/headset_session/` | Pilot done (x86 loopback) |
