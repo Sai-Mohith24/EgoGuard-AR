@@ -47,8 +47,8 @@ flowchart TD
 | 5 | Clean Baseline, Evaluation & Repo Sync (M1) | Both | Notebooks `04`–`05`, `weights.json`, `findings.txt` | Completed (26 Dec 2026) |
 | 6 | Privacy Gate Hardening & Stress Test | Enku | Notebook `06`, upgraded face/doc detectors | Completed (26 Dec 2026 — synthetic; real eval in Phase 10) |
 | 7 | Retrieval, Abstention & HUD Demo v1 | Pushpak | Notebook `07`, `retrieval_tau.json`, HUD video | Completed (26 Dec 2026) |
-| 8 | Headset Software Loopback Validation | Both | Notebooks `08`–`09`, `outputs/headset_session/` | In progress |
-| 9 | Physical Headset Build & Pi 5 Benchmarking | Enku | Printed CAD parts, Pi latency/thermal report | Planned |
+| 8 | Headset Software Loopback Validation | Both | Notebooks `08`–`09`, `outputs/headset_session/` | Completed (26 Dec 2026 — loopback verified) |
+| 9 | Physical Headset Build & Pi 5 Benchmarking | Enku | Printed CAD parts, Pi latency/thermal report | Waiting for hardware |
 | 10 | Own Data Collection & Real Privacy Ground Truth | Both | 20–40 clips, `events.csv`, 200+ privacy boxes | Not started |
 | 11 | Long-Form Evaluation & Selector v2 | Both | Ego4D/long-form results, Selector v2, ablations | Not started |
 | 12 | Integration, Repo Tidy, Write-up & Final Demo | Both | Final report, slides, demo video, clean repo | Not started |
