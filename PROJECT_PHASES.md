@@ -45,8 +45,8 @@ flowchart TD
 | 3 | Foundations & Classical CV Verification | Enku | Notebooks `01`–`02`, blur & motion tables | Completed (24 Dec 2026) |
 | 4 | Clean Person-Wise Split & Feature Extraction | Pushpak | `clip_list.csv`, `cache/features/`, latency table | Completed (26 Dec 2026 — 282/282 clips) |
 | 5 | Clean Baseline, Evaluation & Repo Sync (M1) | Both | Notebooks `04`–`05`, `weights.json`, `findings.txt` | Completed (26 Dec 2026) |
-| 6 | Privacy Gate Hardening & Stress Test | Enku | Notebook `06`, upgraded face/doc detectors | In progress |
-| 7 | Retrieval, Abstention & HUD Demo v1 | Pushpak | Notebook `07`, `retrieval_tau.json`, HUD video | Pilot done |
+| 6 | Privacy Gate Hardening & Stress Test | Enku | Notebook `06`, upgraded face/doc detectors | Completed (26 Dec 2026 — synthetic; real eval in Phase 10) |
+| 7 | Retrieval, Abstention & HUD Demo v1 | Pushpak | Notebook `07`, `retrieval_tau.json`, HUD video | In progress |
 | 8 | Headset Software Loopback Validation | Both | Notebooks `08`–`09`, `outputs/headset_session/` | Pilot done (x86 loopback) |
 | 9 | Physical Headset Build & Pi 5 Benchmarking | Enku | Printed CAD parts, Pi latency/thermal report | Planned |
 | 10 | Own Data Collection & Real Privacy Ground Truth | Both | 20–40 clips, `events.csv`, 200+ privacy boxes | Not started |
